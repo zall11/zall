@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maafin Aku Ya Cantika</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            color: #5a3e36;
+            padding: 20px;
+        }
+        
+        .container {
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            max-width: 600px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: #e84393;
+        }
+        
+        p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        
+        .cat-container {
+            position: relative;
+            height: 200px;
+            margin: 30px 0;
+        }
+        
+        .cat {
+            position: absolute;
+            width: 120px;
+            height: 100px;
+            background: #f9c5d1;
+            border-radius: 50% 50% 40% 40%;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            animation: bounce 2s infinite alternate;
+        }
+        
+        .cat-ear {
+            position: absolute;
+            width: 30px;
+            height: 40px;
+            background: #f9c5d1;
+            top: -20px;
+            border-radius: 50% 50% 0 0;
+        }
+        
+        .cat-ear.left {
+            left: 10px;
+            transform: rotate(-30deg);
+        }
+        
+        .cat-ear.right {
+            right: 10px;
+            transform: rotate(30deg);
+        }
+        
+        .cat-eye {
+            position: absolute;
+            width: 15px;
+            height: 20px;
+            background: #5a3e36;
+            border-radius: 50%;
+            top: 40px;
+        }
+        
+        .cat-eye.left {
+            left: 30px;
+        }
+        
+        .cat-eye.right {
+            right: 30px;
+        }
+        
+        .cat-nose {
+            position: absolute;
+            width: 15px;
+            height: 10px;
+            background: #ff9a9e;
+            border-radius: 50%;
+            top: 60px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .cat-mouth {
+            position: absolute;
+            width: 20px;
+            height: 5px;
+            background: #ff9a9e;
+            border-radius: 0 0 50% 50%;
+            top: 70px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .heart {
+            position: absolute;
+            background-color: #e84393;
+            width: 20px;
+            height: 20px;
+            transform: rotate(45deg);
+            animation: float 3s infinite ease-in-out;
+        }
+        
+        .heart:before, .heart:after {
+            content: '';
+            position: absolute;
+            background-color: #e84393;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+        }
+        
+        .heart:before {
+            top: -10px;
+            left: 0;
+        }
+        
+        .heart:after {
+            top: 0;
+            left: -10px;
+        }
+        
+        .heart1 {
+            top: 20%;
+            left: 20%;
+            animation-delay: 0s;
+        }
+        
+        .heart2 {
+            top: 60%;
+            left: 70%;
+            animation-delay: 1s;
+        }
+        
+        .heart3 {
+            top: 30%;
+            left: 80%;
+            animation-delay: 2s;
+        }
+        
+        .apology-btn {
+            background: linear-gradient(to right, #e84393, #fd79a8);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .apology-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .apology-btn:active {
+            transform: translateY(0);
+        }
+        
+        .message {
+            display: none;
+            margin-top: 30px;
+            padding: 20px;
+            background: #ffeaa7;
+            border-radius: 15px;
+            animation: fadeIn 1s;
+        }
+        
+        .footer {
+            margin-top: 30px;
+            font-size: 0.9rem;
+            color: #636e72;
+        }
+        
+        @keyframes bounce {
+            0% { transform: translate(-50%, -50%) scale(1); }
+            100% { transform: translate(-50%, -50%) scale(1.05); }
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0) rotate(45deg); opacity: 1; }
+            100% { transform: translateY(-100px) rotate(45deg); opacity: 0; }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @media (max-width: 600px) {
+            h1 { font-size: 2rem; }
+            p { font-size: 1rem; }
+            .container { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>😿 Maafin Aku, Cantika😿</h1>
+        
+        <p>maafin aku ya soal foto yang itu ,aku ga da maksud buat kangen atau balikan sama masa lalu aku ,aku lupa ga di buang foto nya soal nya aku foto itu waktu lagi sama dia</p>
+        
+        <div class="cat-container">
+            <div class="cat">
+                <div class="cat-ear left"></div>
+                <div class="cat-ear right"></div>
+                <div class="cat-eye left"></div>
+                <div class="cat-eye right"></div>
+                <div class="cat-nose"></div>
+                <div class="cat-mouth"></div>
+            </div>
+            <div class="heart heart1"></div>
+            <div class="heart heart2"></div>
+            <div class="heart heart3"></div>
+        </div>
+        
+        <p>Aku berjanji akan menjadi lupain masa lalu aku demi kamu</p>
+        
+        <button class="apology-btn" onclick="showMessage()">Pencet ini jika kamu udah maafin aku</button>
+        
+        <div id="specialMessage" class="message">
+            <h2>Maaf yaa cantik 💖</h2>
+            <p>Aku suka banget sama kamu,jujur aja banyak perempuan yang deketin aku tapi aku lebih memilih kamu</p>
+        </div>
+        
+        <div class="footer">
+            Dibuat dengan ❤️ untuk cantik yang paling cantik dan imut
+        </div>
+    </div>
+
+    <script>
+        function showMessage() {
+            const message = document.getElementById('specialMessage');
+            const btn = document.querySelector('.apology-btn');
+            
+            message.style.display = 'block';
+            btn.textContent = 'makasih udah di maafin🥺😊';
+            btn.disabled = true;
+            btn.style.background = 'linear-gradient(to right, #00b894, #00cec9)';
+            
+            // Tambahkan hati lebih banyak
+            for (let i = 0; i < 10; i++) {
+                createHeart();
+            }
+            
+            // Efek konfeti sederhana
+            setTimeout(createConfetti, 300);
+        }
+        
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.style.left = Math.random() * 80 + 10 + '%';
+            heart.style.top = Math.random() * 80 + 10 + '%';
+            heart.style.animationDelay = Math.random() * 3 + 's';
+            document.querySelector('.cat-container').appendChild(heart);
+            
+            // Hapus elemen setelah animasi selesai
+            setTimeout(() => {
+                heart.remove();
+            }, 3000);
+        }
+        
+        function createConfetti() {
+            const colors = ['#e84393', '#fd79a8', '#ffeaa7', '#a29bfe', '#74b9ff'];
+            
+            for (let i = 0; i < 30; i++) {
+                const confetti = document.createElement('div');
+                confetti.style.position = 'fixed';
+                confetti.style.width = '10px';
+                confetti.style.height = '10px';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.left = Math.random() * window.innerWidth + 'px';
+                confetti.style.top = '-10px';
+                confetti.style.borderRadius = '50%';
+                confetti.style.zIndex = '9999';
+                document.body.appendChild(confetti);
+                
+                // Animasi jatuh
+                const animation = confetti.animate([
+                    { transform: 'translateY(0) rotate(0deg)', opacity: 1 },
+                    { transform: `translateY(${window.innerHeight}px) rotate(${Math.random() * 360}deg)`, opacity: 0 }
+                ], {
+                    duration: Math.random() * 3000 + 2000,
+                    easing: 'cubic-bezier(0.1, 0.8, 0.3, 1)'
+                });
+                
+                // Hapus elemen setelah animasi selesai
+                animation.onfinish = () => confetti.remove();
+            }
+        }
+    </script>
+</body>
+</html>
